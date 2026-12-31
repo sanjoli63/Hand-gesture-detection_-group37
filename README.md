@@ -25,9 +25,16 @@ labelled separately below.
 | Previous quality-combined system in the ranker-v2 comparison | Mean IoU **0.2033** | Same 400 development images; selected regressor gained 0.0665 mean IoU (95% interval 0.0315–0.1024). |
 | 5,000-image corrected-box re-score pipeline | Mean IoU **0.5663**, IoU ≥ 0.50 **68.25%**, IoU ≥ 0.75 **41.0%** | 400-image development set. |
 | Stacked localisation cascade (100-box shortlist, jitter, strength 1.0, fuse 10) | Mean IoU **0.6673**, IoU ≥ 0.50 **81.5%**, IoU ≥ 0.75 **52.75%** | Same 400 development images; +0.1010 mean IoU vs re-score (95% interval +0.0787 to +0.1231). This is the best recorded internal Track A result, not an independent final test. |
-| Earlier Kaggle submission | Score **0.12157** | User-reported leaderboard score for the earlier pipeline; it is not directly comparable with the internal validation IoUs above. The cascade leaderboard score is not yet recorded. |
+| Kaggle submission Version 1 | Score **0.06264** | User screenshot; public leaderboard score. |
+| Kaggle submission Version 10 | Score **0.12157** | User screenshot; public leaderboard score. |
+| Kaggle submission Version 12 | Score **0.15780** | User screenshot; public leaderboard score. |
+| Kaggle submission trained on 5,000 images | Score **0.19884** | User screenshot explicitly labels this submission as trained on 5,000 images. |
+| Kaggle submission Version 15 | Score **0.46575** | User screenshot; public leaderboard score. |
+| Kaggle submission Version 16 — best recorded | Score **0.53285** | Latest Track A screenshot; public leaderboard score. The current submission notebook runs the first-stage detector, re-score model, and cascade model. |
 
-The cascade's 400-image set has been used during development/model selection,
+The Kaggle scores above are user-reported and are not directly comparable with
+the internal validation IoUs. The current best public Track A score is
+**0.53285** (Version 16). The cascade's 400-image set has been used during development/model selection,
 so its result should not be treated as an unbiased final estimate. The
 `cascade_pool_oracle` mean IoU of 0.8156 is also only an oracle upper bound: it
 uses the candidate pool and is not the cascade prediction score.
@@ -41,17 +48,18 @@ models and score history recorded in the Track B chat are:
 | Stage | Technique / change | Score |
 |---|---|---:|
 | Local crop-recipe check | Small local run with the supplied Track B crop recipe; macro-F1 | **0.849** |
-| Kaggle submission 1 | Initial classical pixel/HOG feature + SVM pipeline | **0.95133** |
-| Kaggle submission 2 | Tuned SVM comparisons and increased training data (notebook expanded to up to 20,000 crops) | **0.95698** |
-| Kaggle submission 3 — best recorded | Expanded training data to 30,000; `C=20` was the selected candidate | **0.96095** |
-| Later proposed experiment | Compare 40,000 and 50,000 crops while retaining the 30,000 / `C=20` candidate | **No result reported yet** |
+| Kaggle submission Version 2 | Initial classical pixel/HOG feature + SVM pipeline | **0.95133** |
+| Kaggle submission Version 3 | Tuned SVM comparisons and increased training data (notebook expanded to up to 20,000 crops) | **0.95698** |
+| Kaggle submission Version 4 | Expanded training data to 30,000; `C=20` was the selected candidate | **0.96095** |
+| Kaggle submission Version 5 — best recorded | Later notebook version, after adding 40,000- and 50,000-crop comparisons | **0.96996** |
 
-The 0.849 figure is a local validation macro-F1, while the three higher values
+The 0.849 figure is a local validation macro-F1, while the four higher values
 are Kaggle leaderboard scores and should not be compared as if they came from
-the same split. The earlier 0.883 local result used the wrong crop method and
-was explicitly superseded; it is not included. The 40,000- and 50,000-crop
-experiment was added after the 0.96095 result, but no score for that run has
-been reported. Kaggle scores above are user-reported from the Track B chat.
+the same split. The **0.96996** result is from the latest screenshot and is the
+best recorded Track B leaderboard score. The exact selected training size and
+SVM setting for that submission are not visible in the screenshot. The earlier
+0.883 local result used the wrong crop method and was explicitly superseded;
+it is not included. Kaggle scores above are user-reported.
 
 ## 1. Install dependencies
 
