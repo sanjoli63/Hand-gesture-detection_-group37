@@ -1,5 +1,55 @@
 # Hand Gesture Detection Project
 
+## Experiment history and recorded scores
+
+This section summarizes the techniques tried so far and the scores that are
+actually present in the project outputs. Track A is evaluated with mean box
+IoU; Track B uses 15-class macro-F1. Internal validation, oracle proposal
+coverage, and Kaggle leaderboard scores are different measurements and are
+labelled separately below.
+
+### Track A — hand-box detection
+
+| Stage / technique | Data and score | Notes |
+|---|---|---|
+| Early rich classical detector (HOG, LBP, colour, edges, gradient features) | Mean IoU **0.0883**, IoU ≥ 0.50 **7.5%**, IoU ≥ 0.75 **2.5%** | Approximate early baseline from `PROJECT_CONTEXT.md`; split details are not recorded there. |
+| Small classical colour/morphology experiments (HSV threshold, HSV morphology, YCrCb morphology, combined morphology) | Mean IoU **0.0240 / 0.0098 / 0.0000 / 0.0098** | 50-image pilot only; not competitive with the learned detector. |
+| Person-disjoint HOG + Linear SVM | Mean IoU **0.0825**, IoU ≥ 0.50 **5.6%**, IoU ≥ 0.75 **1.4%** | 500 held-out images; reproducible fixed-seed baseline. |
+| SVM proposals + box regression | Mean IoU **0.0842** | Same 500-image comparison; only a small gain over SVM alone. |
+| Hard-negative classifier, top-100 SVM windows | Mean IoU **0.1151** | Same 500 held-out images. |
+| Hard-negative classifier + box regression | Mean IoU **0.1179**, IoU ≥ 0.50 **8.8%** | Best in that 500-image classical classifier comparison. |
+| Candidate proposal study: colour contours / edge contours / stride-80 windows / stride-40 dense windows / selective search | Oracle mean best IoU **0.0886 / 0.1964 / 0.6106 / 0.7144 / 0.7354**; recall at IoU 0.50 **4.4% / 6.4% / 83.0% / 96.6% / 91.8%** | Candidate-pool upper bounds, **not detector scores**. IoU 0.75 recall was 1.6% / 1.0% / 11.8% / 41.2% / 53.0%. |
+| Frozen-SVM quality ranker (SVM / quality-only / combined score) | Mean IoU **0.0951 / 0.0963 / 0.1089** | Separate 500-image experiment. The original SVM's training-person provenance was not recorded; winner was selected on this same validation set. |
+| Selective-search ranker v2: regression, 16 or 48 examples per IoU grade | Mean IoU **0.2592 / 0.2699** | 2,000 training images and 400 development images; 48-per-grade regression was selected. Candidate recall was 90.0% at IoU 0.50 and 53.0% at 0.75. |
+| Selective-search ranker v2: LambdaRank, 16 or 48 per grade | Mean IoU **0.2246 / 0.2431** | Same 400-image development comparison; below the 48-per-grade regression result. |
+| Previous quality-combined system in the ranker-v2 comparison | Mean IoU **0.2033** | Same 400 development images; selected regressor gained 0.0665 mean IoU (95% interval 0.0315–0.1024). |
+| 5,000-image corrected-box re-score pipeline | Mean IoU **0.5663**, IoU ≥ 0.50 **68.25%**, IoU ≥ 0.75 **41.0%** | 400-image development set. |
+| Stacked localisation cascade (100-box shortlist, jitter, strength 1.0, fuse 10) | Mean IoU **0.6673**, IoU ≥ 0.50 **81.5%**, IoU ≥ 0.75 **52.75%** | Same 400 development images; +0.1010 mean IoU vs re-score (95% interval +0.0787 to +0.1231). This is the best recorded internal Track A result, not an independent final test. |
+| Earlier Kaggle submission | Score **0.12157** | User-reported leaderboard score for the earlier pipeline; it is not directly comparable with the internal validation IoUs above. The cascade leaderboard score is not yet recorded. |
+
+The cascade's 400-image set has been used during development/model selection,
+so its result should not be treated as an unbiased final estimate. The
+`cascade_pool_oracle` mean IoU of 0.8156 is also only an oracle upper bound: it
+uses the candidate pool and is not the cascade prediction score.
+
+### Track B — gesture classification
+
+The implemented workflow uses the supplied crop recipe (10% margin, square
+padding, Lanczos resize), a person-disjoint split, and 15-class macro-F1. The
+compared models are:
+
+| Technique / model | Score recorded in this workspace |
+|---|---|
+| Pixel-feature baseline: `StandardScaler + RBF SVM` (`C=1`, up to 10,000 training crops) | **Not recorded** |
+| HOG + RBF SVM (`C=1`, `5`, `20`, including a wider RBF setting) | **Not recorded** |
+| HOG + RBF SVM trained with 20,000, 30,000, 40,000, or 50,000 crops | **Not recorded** |
+| Track B Kaggle leaderboard | **Not recorded** |
+
+The Track B notebook describes and runs these comparisons, but no completed
+`track_b_output/validation_results.csv` or saved notebook result is present in
+the recovered project. Run its validation cells to populate the scores; no
+macro-F1 values are inferred here.
+
 ## 1. Install dependencies
 
 Open PowerShell in this folder:
