@@ -25,17 +25,20 @@ labelled separately below.
 | Previous quality-combined system in the ranker-v2 comparison | Mean IoU **0.2033** | Same 400 development images; selected regressor gained 0.0665 mean IoU (95% interval 0.0315–0.1024). |
 | 5,000-image corrected-box re-score pipeline | Mean IoU **0.5663**, IoU ≥ 0.50 **68.25%**, IoU ≥ 0.75 **41.0%** | 400-image development set. |
 | Stacked localisation cascade (100-box shortlist, jitter, strength 1.0, fuse 10) | Mean IoU **0.6673**, IoU ≥ 0.50 **81.5%**, IoU ≥ 0.75 **52.75%** | Same 400 development images; +0.1010 mean IoU vs re-score (95% interval +0.0787 to +0.1231). This is the best recorded internal Track A result, not an independent final test. |
-| Kaggle submission Version 1 | Score **0.06264** | User screenshot; public leaderboard score. |
-| Kaggle submission Version 10 | Score **0.12157** | User screenshot; public leaderboard score. |
-| Kaggle submission Version 12 | Score **0.15780** | User screenshot; public leaderboard score. |
-| Kaggle submission trained on 5,000 images | Score **0.19884** | User screenshot explicitly labels this submission as trained on 5,000 images. |
-| Kaggle submission Version 15 | Score **0.46575** | User screenshot; public leaderboard score. |
-| Kaggle submission Version 16 — best recorded | Score **0.53285** | Latest Track A screenshot; public leaderboard score. The current submission notebook runs the first-stage detector, re-score model, and cascade model. |
+| Kaggle Version 1 — early detector | Score **0.06264** | Public leaderboard screenshot. Likely the original HOG/LinearSVC sliding-window baseline; the screenshot does not identify the exact notebook/settings. |
+| Kaggle Version 10 — SVM + hard negatives + box regression | Score **0.12157** | Public leaderboard screenshot. This is the score previously reported for the person-disjoint HOG SVM pipeline with a hard-negative classifier and box regressor over top candidates. |
+| Kaggle Version 12 — classic detector iteration | Score **0.15780** | Public leaderboard screenshot. The exact code/configuration change from Version 10 is not recorded. |
+| 5,000-image submission | Score **0.19884** | Public leaderboard screenshot labels it “trained on 5000 images”; the exact model variant/settings for this particular CSV are not recorded. |
+| Kaggle Version 15 — second-stage re-ranker | Score **0.46575** | User confirmed this was the re-ranker submission. It re-scores the top 50 `regressor_48_per_grade` boxes using HOG, colour/skin, edge and surrounding-area features. |
+| Kaggle Version 16 — improved 2,000-image model, best recorded | Score **0.53285** | User confirmed this was the 2,000-image trained model. The improved re-ranker experiment selected mirrored examples, an XGBoost learner and box correction. This is **not** the later 5,000-image re-score/cascade submission. |
 
 The Kaggle scores above are user-reported and are not directly comparable with
 the internal validation IoUs. The current best public Track A score is
-**0.53285** (Version 16). The cascade's 400-image set has been used during development/model selection,
-so its result should not be treated as an unbiased final estimate. The
+**0.53285** (Version 16). The screenshot's generic 5,000-image row cannot be
+reliably tied to the later validation-tested re-score/cascade pipeline, so its
+exact technique remains unconfirmed. The cascade's 400-image set has been used
+during development/model selection, so its result should not be treated as an
+unbiased final estimate. The
 `cascade_pool_oracle` mean IoU of 0.8156 is also only an oracle upper bound: it
 uses the candidate pool and is not the cascade prediction score.
 
