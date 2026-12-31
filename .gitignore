@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+
+# Experiment caches
+validation_cache/
+track_a_chunks_sklearn172_auto/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.log

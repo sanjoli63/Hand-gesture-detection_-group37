@@ -1,0 +1,5 @@
+method,images,mean_iou,iou_ge_0_50,iou_ge_0_75
+hsv_threshold,50,0.024035895298219225,0.02,0.02
+hsv_morphology,50,0.009845834526045129,0.0,0.0
+ycrcb_morphology,50,0.0,0.0,0.0
+combined_morphology,50,0.009845834526045129,0.0,0.0

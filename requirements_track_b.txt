@@ -1,0 +1,7 @@
+numpy<2
+pandas
+Pillow
+opencv-contrib-python
+scikit-learn
+joblib
+jupyter
