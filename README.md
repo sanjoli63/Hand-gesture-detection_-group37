@@ -2,8 +2,8 @@
 
 ## Experiment history and recorded scores
 
-This section summarizes the techniques tried so far and the scores that are
-actually present in the project outputs. Track A is evaluated with mean box
+This section summarizes the techniques tried so far and scores recorded in
+project outputs or the experiment chat history. Track A is evaluated with mean box
 IoU; Track B uses 15-class macro-F1. Internal validation, oracle proposal
 coverage, and Kaggle leaderboard scores are different measurements and are
 labelled separately below.
@@ -36,19 +36,22 @@ uses the candidate pool and is not the cascade prediction score.
 
 The implemented workflow uses the supplied crop recipe (10% margin, square
 padding, Lanczos resize), a person-disjoint split, and 15-class macro-F1. The
-compared models are:
+models and score history recorded in the Track B chat are:
 
-| Technique / model | Score recorded in this workspace |
-|---|---|
-| Pixel-feature baseline: `StandardScaler + RBF SVM` (`C=1`, up to 10,000 training crops) | **Not recorded** |
-| HOG + RBF SVM (`C=1`, `5`, `20`, including a wider RBF setting) | **Not recorded** |
-| HOG + RBF SVM trained with 20,000, 30,000, 40,000, or 50,000 crops | **Not recorded** |
-| Track B Kaggle leaderboard | **Not recorded** |
+| Stage | Technique / change | Score |
+|---|---|---:|
+| Local crop-recipe check | Small local run with the supplied Track B crop recipe; macro-F1 | **0.849** |
+| Kaggle submission 1 | Initial classical pixel/HOG feature + SVM pipeline | **0.95133** |
+| Kaggle submission 2 | Tuned SVM comparisons and increased training data (notebook expanded to up to 20,000 crops) | **0.95698** |
+| Kaggle submission 3 — best recorded | Expanded training data to 30,000; `C=20` was the selected candidate | **0.96095** |
+| Later proposed experiment | Compare 40,000 and 50,000 crops while retaining the 30,000 / `C=20` candidate | **No result reported yet** |
 
-The Track B notebook describes and runs these comparisons, but no completed
-`track_b_output/validation_results.csv` or saved notebook result is present in
-the recovered project. Run its validation cells to populate the scores; no
-macro-F1 values are inferred here.
+The 0.849 figure is a local validation macro-F1, while the three higher values
+are Kaggle leaderboard scores and should not be compared as if they came from
+the same split. The earlier 0.883 local result used the wrong crop method and
+was explicitly superseded; it is not included. The 40,000- and 50,000-crop
+experiment was added after the 0.96095 result, but no score for that run has
+been reported. Kaggle scores above are user-reported from the Track B chat.
 
 ## 1. Install dependencies
 
