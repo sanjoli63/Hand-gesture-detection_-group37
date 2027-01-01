@@ -271,7 +271,10 @@ def run_validation(frame, image_dir, image_column="image_id", label_column="sign
     return results, predictions, winner.to_dict()
 
 
-def read_sample(sample_path, sample_id_column="id", sample_label_column="label"):
+def create_submission(frame, image_dir, sample_path, test_dir, output_dir, winner,
+                      image_column="image_id", label_column="sign", person_column="user_id",
+                      use_boxes=True, seed=42, sample_id_column="id", sample_label_column="label",
+                      crop_function=None):
     sample = pd.read_csv(sample_path, dtype={sample_id_column: str})
     if set(sample.columns) != {sample_id_column, sample_label_column}:
         raise ValueError(f"Expected exactly ID and label columns in sample submission; found {list(sample.columns)}. Configure their names.")
@@ -279,27 +282,6 @@ def read_sample(sample_path, sample_id_column="id", sample_label_column="label")
         raise ValueError("Sample submission IDs must be nonempty and unique")
     if sample_id_column == sample_label_column:
         raise ValueError("ID and label columns must be different")
-    return sample
-
-
-def predict_with_saved_model(model_path, sample_path, test_dir, output_dir,
-                             sample_id_column="id", sample_label_column="label"):
-    sample = read_sample(sample_path, sample_id_column, sample_label_column)
-    saved = joblib.load(model_path)
-    test_features, _ = feature_matrices(sample, image_index(test_dir), sample_id_column, False, (saved["features"],))
-    sample[sample_label_column] = saved["model"].predict(test_features[saved["features"]])
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    sample.to_csv(output_dir / "submission.csv", index=False)
-    print(f"Saved {len(sample)} predictions to {output_dir / 'submission.csv'}")
-    return sample
-
-
-def create_submission(frame, image_dir, sample_path, test_dir, output_dir, winner,
-                      image_column="image_id", label_column="sign", person_column="user_id",
-                      use_boxes=True, seed=42, sample_id_column="id", sample_label_column="label",
-                      crop_function=None):
-    sample = read_sample(sample_path, sample_id_column, sample_label_column)
     frame = frame.copy()
     frame[label_column] = frame[label_column].astype(str).str.strip()
     frame = sample_rows(frame, int(winner["train_images"]), seed)
