@@ -10,18 +10,44 @@ pretrained models and no external vision APIs.
 | Final method | Stacked localisation cascade | HOG features + RBF SVM |
 | Best Kaggle score | **0.66045** | **0.96996** |
 
+## Submission zips
+
+The project is submitted as one zip per track. This README is in both.
+
+| | `Group37_TrackA.zip` | `Group37_TrackB.zip` |
+|---|---|---|
+| Trained models | `kaggle_5000/track_a_improved_model.joblib`, `track_a_rescore_final.joblib`, `track_a_cascade_final.joblib` | `track_b_model.joblib` |
+| Predict on your computer | `predict.py --track a` | `predict.py --track b` |
+| Predict on Kaggle | `track_a_kaggle_submission.ipynb` | `track_b_kaggle_predict.ipynb` |
+| Training code | `track_a*.py` and `track_a*.ipynb` | `track_b_workflow.py`, `track_b_kaggle.ipynb` |
+| Requirements | `requirements.txt` | `requirements.txt` (same as `requirements_track_b.txt`) |
+| Presentation | Included | Included |
+
+Neither zip contains the competition data. Each track's sections below apply to
+its own zip; links to the other track's files only work in the full project.
+
+To create a submission on Kaggle:
+
+1. Upload the zip as a dataset (**Datasets → New Dataset**). Do not upload it on
+   the competition's submission screen, which only takes a CSV.
+2. Create a notebook and import the Kaggle notebook listed above, taken from the
+   unzipped folder.
+3. Add your dataset and that track's competition data as inputs.
+4. Turn Internet on and choose **Save Version → Save & Run All**.
+5. Download `submission.csv` from the version's **Output** tab.
+
 ## Setup
 
 Python 3.11 was used. The two tracks' models were saved with different
-scikit-learn versions, so use a separate environment for each. From this folder:
+scikit-learn versions, so use a separate environment for each. From the
+unzipped folder:
 
 ```powershell
-# Track A
+# Track A zip, or Track B zip
 python -m pip install -r requirements.txt
-
-# Track B
-python -m pip install -r requirements_track_b.txt
 ```
+
+In the full project folder, use `requirements_track_b.txt` for Track B.
 
 Add `ipykernel` to run the notebooks.
 
