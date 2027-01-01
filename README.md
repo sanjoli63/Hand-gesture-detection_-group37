@@ -8,7 +8,7 @@ pretrained models and no external vision APIs.
 | Task | Predict the box around the hand | Name the gesture (15 classes) |
 | Metric | Mean IoU (box overlap, 0 to 1) | Macro-F1 (0 to 1) |
 | Final method | Stacked localisation cascade | HOG features + RBF SVM |
-| Best Kaggle score | **0.66045** | **0.96996** |
+| Best Kaggle score | **0.66045** | **0.97001** |
 
 ## Submission zips
 
@@ -255,13 +255,14 @@ two_up. Training crops are made from the supplied photos and hand boxes.
 | Version 2 | Grayscale pixels and HOG with RBF SVMs; up to 10,000 crops | 0.95133 |
 | Version 3 | Added SVM tuning and a 20,000-crop HOG candidate | 0.95698 |
 | Version 4 | Added 30,000-crop HOG candidates; selected HOG, C=20, gamma=`scale` | 0.96095 |
-| **Version 5** | Added 40,000- and 50,000-crop HOG candidates | **0.96996** |
+| Version 5 | Added 40,000- and 50,000-crop HOG candidates | 0.96996 |
+| **Version 6** | Added 60,000- and 65,000-crop HOG candidates; selected HOG, 65,000 crops, C=20, gamma=`scale` | **0.97001** |
 
 These are scores for the submitted notebooks, not for every candidate they
-compared. The saved final model (`track_b_model.joblib`) is an RBF SVM on HOG
-features, trained on 50,000 crops with `gamma='scale'`. It is about 270 MB, too
-large for GitHub, so it is shipped in the Track B zip only. The selected
-candidates for Versions 2 and 3 were not recorded.
+compared. The selected candidates for Versions 2, 3 and 5 were not recorded.
+The bundled `track_b_model.joblib` is the Version 6 model: an RBF SVM on HOG
+features, trained on 65,000 crops with C=20 and `gamma='scale'` (about 320 MB,
+too large for GitHub, so it is shipped in the Track B zip only).
 
 An earlier local check using the competition crop recipe scored 0.849
 macro-F1 with 450 training and 150 person-disjoint validation crops after
@@ -291,9 +292,22 @@ scores were `one` (0.90), `two_up` (0.92), `peace` (0.93), and `rock` (0.94).
 The earlier local 0.883 result used a different crop method and is not
 comparable to results using the competition recipe.
 
-The current notebook also compares 60,000 and up to 65,000 training crops
-against the earlier candidates. These larger runs have not been evaluated;
-they require considerably more time and memory and may not improve the score.
+### Version 6 person-disjoint validation
+
+The same 3,000 held-out images, HOG features, C=20 and gamma=`scale`:
+
+| Training crops | Validation macro-F1 | Accuracy | Prediction time per image |
+|---:|---:|---:|---:|
+| 40,000 | 0.964651 | 0.965667 | 33 ms |
+| 50,000 | 0.969097 | 0.970000 | 38 ms |
+| 60,000 | 0.970604 | 0.971333 | 42 ms |
+| 65,000 (selected) | **0.970834** | **0.971667** | 44 ms |
+
+Times are on the Kaggle CPU; reading, cropping and HOG add about 11 ms. The
+weakest per-class F1 scores of the selected model were `one` (0.92), `two_up`
+(0.94), `peace` (0.95) and `rock` (0.96). The most frequent mistake was
+`two_up` read as `one` (12 images). The full confusion matrix is in the
+presentation.
 
 ## How to run
 
@@ -303,8 +317,9 @@ as a Kaggle dataset and run
 `/kaggle/working/submission.csv`.
 
 **Retrain:** open [track_b_kaggle.ipynb](track_b_kaggle.ipynb) on Kaggle or in Jupyter. Only
-the Track B data is needed. Run the validation cells first, then enable
-`RUN_SUBMISSION` to write `submission.csv` and the model. Set
+the Track B data is needed. Run all cells to validate and write
+`submission.csv` and the model. Set `RUN_SUBMISSION = False` for validation
+only. Set
 `DATA_DIR_OVERRIDE` if the data is not found automatically.
 
 ---
