@@ -321,10 +321,14 @@ the Track B data is needed. Run the validation cells first, then enable
 | `track_a_kaggle_submission.ipynb` | Final Track A Kaggle prediction |
 | `track_b_workflow.py`, `track_b_kaggle.ipynb` | Final Track B workflow |
 | `test_*.py` | Unit tests |
-| `archive/` | Earlier experiments and models |
+| `archive/` | Earlier experiments and models (full project only, not in the zips) |
 
-Quick tests:
+Quick tests (the Track B test also needs `nbformat`, installed with `jupyter`):
 
 ```powershell
-python -m unittest test_track_a_cascade test_track_b_workflow
+# Track A zip
+python -m unittest test_track_a_cascade
+
+# Track B zip
+python -m unittest test_track_b_workflow
 ```
