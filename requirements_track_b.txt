@@ -1,7 +1,10 @@
-numpy<2
-pandas
-Pillow
-opencv-contrib-python
-scikit-learn
-joblib
+# Python 3.11. track_b_model.joblib was saved with scikit-learn 1.6.1 and NumPy 2.
+numpy==2.4.6
+scipy==1.15.3
+pandas==3.0.6
+Pillow==13.0.0
+opencv-contrib-python==5.1.0.95
+scikit-learn==1.6.1
+joblib==1.6.0
+threadpoolctl==3.8.0
 jupyter

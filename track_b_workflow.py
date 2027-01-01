@@ -205,13 +205,19 @@ def experiment_specs(train_count, small_train, c_values):
     medium_train = min(40000, train_count)
     if medium_train > larger_train:
         experiments.append(("hog_mid_c_20", "hog", medium_train, 20.0, 1.0))
-    if train_count > medium_train:
-        experiments.append(("hog_largest_c_20", "hog", train_count, 20.0, 1.0))
+    large_train = min(50000, train_count)
+    if large_train > medium_train:
+        experiments.append(("hog_largest_c_20", "hog", large_train, 20.0, 1.0))
+    extra_train = min(60000, train_count)
+    if extra_train > large_train:
+        experiments.append(("hog_60000_c_20", "hog", extra_train, 20.0, 1.0))
+    if train_count > extra_train:
+        experiments.append(("hog_max_data_c_20", "hog", train_count, 20.0, 1.0))
     return experiments
 
 
 def run_validation(frame, image_dir, image_column="image_id", label_column="sign", person_column="user_id",
-                   use_boxes=True, validation_fraction=0.2, seed=42, max_train=50000,
+                   use_boxes=True, validation_fraction=0.2, seed=42, max_train=65000,
                    small_train=2000, max_validation=3000, c_values=(1.0, 5.0, 20.0), crop_function=None):
     train, val = split_data(frame, image_column, label_column, person_column, use_boxes, validation_fraction, seed)
     train = sample_rows(train, max_train, seed)

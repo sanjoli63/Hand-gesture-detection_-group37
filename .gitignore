@@ -13,3 +13,8 @@ track_a_chunks_sklearn172_auto/
 # Temporary files
 *.tmp
 *.log
+
+# Too large for GitHub; shipped in the Track B zip
+track_b_model.joblib
+submission/
+*.partial.csv
