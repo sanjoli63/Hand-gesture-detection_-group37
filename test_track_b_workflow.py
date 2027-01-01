@@ -114,6 +114,10 @@ class TrackBWorkflowTests(unittest.TestCase):
             self.assertEqual(pd.read_csv(output / "submission.csv")["id"].tolist(), ["z", "a"])
             self.assertEqual(set(submission["label"]) - {"fist", "palm"}, set())
             self.assertIn("model", joblib.load(output / "track_b_model.joblib"))
+            reused = workflow.predict_with_saved_model(
+                output / "track_b_model.joblib", sample_path, test_dir, root / "reused")
+            self.assertEqual(reused.to_dict("records"), submission.to_dict("records"))
+            self.assertEqual(pd.read_csv(root / "reused" / "submission.csv")["id"].tolist(), ["z", "a"])
             pd.DataFrame({"id": ["z"], "unexpected": [""]}).to_csv(sample_path, index=False)
             with self.assertRaisesRegex(ValueError, "Expected exactly"):
                 workflow.create_submission(frame, train_dir, sample_path, test_dir, output, winner)

@@ -316,10 +316,11 @@ as a Kaggle dataset and run
 [track_b_kaggle_predict.ipynb](track_b_kaggle_predict.ipynb). It writes
 `/kaggle/working/submission.csv`.
 
-**Retrain:** open [track_b_kaggle.ipynb](track_b_kaggle.ipynb) on Kaggle or in Jupyter. Only
-the Track B data is needed. Run all cells to validate and write
-`submission.csv` and the model. Set `RUN_SUBMISSION = False` for validation
-only. Set
+**Main notebook:** [track_b_kaggle.ipynb](track_b_kaggle.ipynb) runs on Kaggle or in
+Jupyter. If `track_b_model.joblib` is attached or in the working folder, it loads
+it and writes `track_b_output/submission.csv` without training. Otherwise it
+validates, trains and saves a model first. Set `RETRAIN = True` to train even
+when a model exists, or `RUN_SUBMISSION = False` for validation only. Set
 `DATA_DIR_OVERRIDE` if the data is not found automatically.
 
 ---
