@@ -271,7 +271,12 @@ they require considerably more time and memory and may not improve the score.
 
 ## How to run
 
-Open [track_b_kaggle.ipynb](track_b_kaggle.ipynb) on Kaggle or in Jupyter. Only
+**Predict on Kaggle with the saved model (no training):** upload the Track B zip
+as a Kaggle dataset and run
+[track_b_kaggle_predict.ipynb](track_b_kaggle_predict.ipynb). It writes
+`/kaggle/working/submission.csv`.
+
+**Retrain:** open [track_b_kaggle.ipynb](track_b_kaggle.ipynb) on Kaggle or in Jupyter. Only
 the Track B data is needed. Run the validation cells first, then enable
 `RUN_SUBMISSION` to write `submission.csv` and the model. Set
 `DATA_DIR_OVERRIDE` if the data is not found automatically.
